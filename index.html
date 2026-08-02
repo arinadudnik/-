@@ -2,296 +2,356 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Приглашение на свадьбу &mdash; 30 августа 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Мария &amp; Давид — 30 августа 2026</title>
+<meta name="description" content="Приглашение на свадьбу Марии и Давида, 30 августа 2026, Москва">
 
-<!-- Шрифты: Cormorant Garamond для заголовков, EB Garamond для текста. Оба поддерживают кириллицу. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ======================================================= -->
-<!-- ЭКРАН КОНВЕРТА: первое, что видит гость. Открывается по клику/тапу -->
-<!-- ======================================================= -->
-<div id="envelope-overlay" aria-label="Открытие приглашения">
+<!-- декоративный курсор-мазок бумаги, фон-текстура -->
+<div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- фоновая дымка и частицы пыли рисуются на canvas из script.js -->
-  <canvas id="dust-canvas" aria-hidden="true"></canvas>
-
-  <div class="envelope-scene">
-
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть приглашение">
-
-      <!-- письмо, которое выезжает наверх при открытии -->
-      <div class="envelope-letter">
-        <p class="letter-line">Приглашение</p>
-        <p class="letter-line letter-line--small">внутри</p>
-      </div>
-
-      <!-- задняя стенка конверта -->
-      <div class="envelope-back"></div>
-
-      <!-- нижний карман конверта (поверх письма, под клапаном) -->
-      <div class="envelope-pocket"></div>
-
-      <!-- верхний клапан конверта с восковой печатью -->
-      <div class="envelope-flap">
-        <div class="wax-seal" id="wax-seal">
-          <span class="wax-seal__initials">С&nbsp;&amp;&nbsp;М</span>
-        </div>
-      </div>
-
-    </div>
-
-    <p class="envelope-hint">Коснитесь конверта, чтобы открыть письмо</p>
+<!-- ============ ЭКРАН 1 — ОБЛОЖКА ============ -->
+<section id="cover" class="screen cover">
+  <div class="cover__image">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80" alt="" />
+    <div class="cover__veil"></div>
   </div>
-</div>
 
-<!-- ======================================================= -->
-<!-- ОСНОВНОЙ КОНТЕНТ САЙТА -->
-<!-- ======================================================= -->
-<main id="site-content">
+  <div class="cover__card reveal" data-reveal>
+    <span class="ornament ornament--top" aria-hidden="true">
+      <svg viewBox="0 0 120 40"><use href="#fern-sprig"/></svg>
+    </span>
 
-  <!-- фоновый слой с частицами пыли и лучами света на весь сайт -->
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <p class="eyebrow">Приглашаем на венчание чувств</p>
 
-  <!-- ==================== ГЛАВНЫЙ ЭКРАН ==================== -->
-  <section id="hero" class="section hero">
-    <div class="hero__glow" aria-hidden="true"></div>
+    <h1 class="cover__names">
+      <span>Maria</span>
+      <span class="cover__amp">&amp;</span>
+      <span>David</span>
+    </h1>
 
-    <div class="hero__candles" aria-hidden="true">
-      <div class="candle candle--left"><span class="flame"></span></div>
-      <div class="candle candle--right"><span class="flame"></span></div>
+    <div class="divider" aria-hidden="true"><span></span><i class="divider__mark"></i><span></span></div>
+
+    <p class="cover__label">Wedding Day</p>
+    <p class="cover__date">30 August 2026</p>
+    <p class="cover__place">Москва</p>
+
+    <button class="btn btn--open" id="openInvitation" type="button">
+      <span>Открыть приглашение</span>
+    </button>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ============ ЭКРАН 2 — ПРИГЛАШЕНИЕ ============ -->
+<section id="invitation" class="screen panel panel--cream">
+  <div class="botanical botanical--left" aria-hidden="true"><svg viewBox="0 0 200 500"><use href="#eucalyptus"/></svg></div>
+  <div class="botanical botanical--right" aria-hidden="true"><svg viewBox="0 0 200 500"><use href="#eucalyptus"/></svg></div>
+
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker">Дорогие родные и друзья</p>
+    <h2 class="serif-quote">
+      Мы счастливы пригласить вас разделить с&nbsp;нами<br>
+      самый важный день нашей жизни
+    </h2>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><use href="#seal-mark"/></svg>
     </div>
+    <p class="signature-names">Мария &amp; Давид</p>
+  </div>
+  <div class="torn-edge torn-edge--to-olive" aria-hidden="true"></div>
+</section>
 
-    <div class="hero__frame reveal">
-      <p class="eyebrow">Приглашение на венчание сердец</p>
-      <h1 class="hero__title">Wedding<br>Invitation</h1>
+<!-- ============ ЭКРАН 3 — ТАЙМЕР ============ -->
+<section id="countdown" class="screen panel panel--olive">
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker kicker--light">До свадьбы осталось</p>
+    <h2 class="section-title section-title--light">Обратный отсчёт</h2>
 
-      <div class="hero__divider" aria-hidden="true">
-        <span></span><i></i><span></span>
+    <div class="timer" id="timer">
+      <div class="timer__cell">
+        <span class="timer__num" id="t-days">00</span>
+        <span class="timer__label">дней</span>
       </div>
-
-      <p class="hero__date">30 августа 2026</p>
-      <p class="hero__place">Москва</p>
-
-      <p class="hero__quote">&laquo;Мы будем счастливы разделить этот день вместе с вами.&raquo;</p>
-    </div>
-
-    <div class="hero__scroll-cue reveal" aria-hidden="true">
-      <span>Пролистайте письмо</span>
-      <div class="scroll-cue__line"></div>
-    </div>
-  </section>
-
-  <!-- ==================== СЧЁТЧИК ==================== -->
-  <section id="countdown" class="section countdown">
-    <p class="section-eyebrow reveal">Время идёт</p>
-    <h2 class="section-title reveal">До торжества остаётся</h2>
-
-    <div class="countdown__cards reveal" id="countdown-cards">
-      <div class="countdown-card">
-        <span class="countdown-card__number" id="cd-days">00</span>
-        <span class="countdown-card__label">дней</span>
+      <div class="timer__cell">
+        <span class="timer__num" id="t-hours">00</span>
+        <span class="timer__label">часов</span>
       </div>
-      <div class="countdown-card">
-        <span class="countdown-card__number" id="cd-hours">00</span>
-        <span class="countdown-card__label">часов</span>
+      <div class="timer__cell">
+        <span class="timer__num" id="t-minutes">00</span>
+        <span class="timer__label">минут</span>
       </div>
-      <div class="countdown-card">
-        <span class="countdown-card__number" id="cd-minutes">00</span>
-        <span class="countdown-card__label">минут</span>
-      </div>
-      <div class="countdown-card">
-        <span class="countdown-card__number" id="cd-seconds">00</span>
-        <span class="countdown-card__label">секунд</span>
+      <div class="timer__cell">
+        <span class="timer__num" id="t-seconds">00</span>
+        <span class="timer__label">секунд</span>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="torn-edge torn-edge--to-cream" aria-hidden="true"></div>
+</section>
 
-  <!-- ==================== ЛОКАЦИЯ ==================== -->
-  <section id="location" class="section location">
-    <div class="location__ornament reveal" aria-hidden="true">&#10098;&#10098;&#10098;</div>
-
-    <p class="section-eyebrow reveal">Место торжества</p>
-    <h2 class="section-title reveal">Villa Rotonda</h2>
-
-    <div class="location__card reveal">
-      <p class="location__city">Москва</p>
-      <p class="location__address">улица Лесная, 15</p>
-      <a class="btn btn--outline" id="route-link" href="https://yandex.ru/maps/?text=Москва%2C%20улица%20Лесная%2C%2015" target="_blank" rel="noopener noreferrer">
-        <span>Открыть маршрут</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ==================== ПРОГРАММА ДНЯ ==================== -->
-  <section id="programme" class="section programme">
-    <p class="section-eyebrow reveal">Как пройдёт день</p>
-    <h2 class="section-title reveal">Программа торжества</h2>
+<!-- ============ ЭКРАН 4 — ПРОГРАММА ДНЯ ============ -->
+<section id="timeline" class="screen panel panel--cream">
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker">Как пройдёт этот день</p>
+    <h2 class="section-title">Программа дня</h2>
 
     <ol class="timeline">
-      <li class="timeline__item reveal">
+      <li class="timeline__item">
+        <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-guests"/></svg></span>
         <span class="timeline__time">15:00</span>
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <span class="timeline__label">Сбор гостей</span>
+        <span class="timeline__text">Сбор гостей</span>
       </li>
-      <li class="timeline__item reveal">
+      <li class="timeline__item">
+        <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-rings"/></svg></span>
         <span class="timeline__time">16:00</span>
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <span class="timeline__label">Церемония</span>
+        <span class="timeline__text">Церемония</span>
       </li>
-      <li class="timeline__item reveal">
-        <span class="timeline__time">17:00</span>
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <span class="timeline__label">Фуршет</span>
-      </li>
-      <li class="timeline__item reveal">
+      <li class="timeline__item">
+        <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-glass"/></svg></span>
         <span class="timeline__time">18:00</span>
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <span class="timeline__label">Банкет</span>
+        <span class="timeline__text">Банкет</span>
       </li>
-      <li class="timeline__item reveal">
+      <li class="timeline__item">
+        <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-cake"/></svg></span>
         <span class="timeline__time">22:00</span>
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <span class="timeline__label">Торт</span>
+        <span class="timeline__text">Торт</span>
       </li>
-      <li class="timeline__item reveal">
+      <li class="timeline__item">
+        <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-dance"/></svg></span>
         <span class="timeline__time">23:00</span>
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <span class="timeline__label">Танцы</span>
+        <span class="timeline__text">Танцы</span>
       </li>
     </ol>
-  </section>
+  </div>
+  <div class="torn-edge torn-edge--to-olive" aria-hidden="true"></div>
+</section>
 
-  <!-- ==================== ДРЕСС-КОД ==================== -->
-  <section id="dresscode" class="section dresscode">
-    <p class="section-eyebrow reveal">Один вечер, одна палитра</p>
-    <h2 class="section-title reveal">Дресс-код</h2>
-    <p class="dresscode__intro reveal">Мы будем благодарны, если в этот вечер вы поддержите тёплую палитру нашего торжества.</p>
+<!-- ============ ЭКРАН 5 — ЛОКАЦИИ ============ -->
+<section id="locations" class="screen panel panel--olive">
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker kicker--light">Где всё будет происходить</p>
+    <h2 class="section-title section-title--light">Локации</h2>
 
-    <div class="dresscode__grid reveal">
-      <div class="swatch" style="--swatch-color:#F1E9DA; --swatch-shade:#D8CBB2;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Ivory</span>
-      </div>
-      <div class="swatch" style="--swatch-color:#E4D3B3; --swatch-shade:#C7AF86;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Beige</span>
-      </div>
-      <div class="swatch" style="--swatch-color:#A8927A; --swatch-shade:#8B7560;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Taupe</span>
-      </div>
-      <div class="swatch" style="--swatch-color:#5B3A2A; --swatch-shade:#3E2519;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Chocolate</span>
-      </div>
-      <div class="swatch" style="--swatch-color:#4A3323; --swatch-shade:#2E1E14;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Coffee</span>
-      </div>
-      <div class="swatch" style="--swatch-color:#3B3B3B; --swatch-shade:#232323;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Graphite</span>
-      </div>
-      <div class="swatch swatch--dark" style="--swatch-color:#171512; --swatch-shade:#000000;">
-        <span class="swatch__texture" aria-hidden="true"></span>
-        <span class="swatch__name">Black</span>
-      </div>
+    <div class="loc-grid">
+      <article class="loc-card">
+        <span class="loc-card__eyebrow">Церемония</span>
+        <h3 class="loc-card__title">Усадьба Архангельское</h3>
+        <p class="loc-card__desc">Старинный парк над рекой — место для клятв под открытым небом.</p>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Усадьба+Архангельское+Москва" target="_blank" rel="noopener">Открыть карту</a>
+      </article>
+
+      <article class="loc-card">
+        <span class="loc-card__eyebrow">Банкет</span>
+        <h3 class="loc-card__title">Ресторан Butler</h3>
+        <p class="loc-card__desc">Уютный вечер, тёплый свет и музыка до поздней ночи.</p>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Ресторан+Butler+Москва" target="_blank" rel="noopener">Открыть карту</a>
+      </article>
     </div>
-  </section>
+  </div>
+  <div class="torn-edge torn-edge--to-cream" aria-hidden="true"></div>
+</section>
 
-  <!-- ==================== ПОЖЕЛАНИЯ ==================== -->
-  <section id="notes" class="section notes">
-    <p class="section-eyebrow reveal">Несколько слов от нас</p>
-    <h2 class="section-title reveal">Пожелания гостям</h2>
+<!-- ============ ЭКРАН 6 — ДРЕСС-КОД ============ -->
+<section id="dresscode" class="screen panel panel--cream">
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker">Единый образ праздника</p>
+    <h2 class="section-title">Дресс-код</h2>
 
-    <div class="notes__grid">
+    <div class="dress-grid">
+      <article class="dress-card">
+        <h3 class="dress-card__title">Для дам</h3>
+        <div class="dress-card__photos">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80" alt="Элегантное платье оливкового оттенка">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=500&q=80" alt="Платье в бежевой палитре">
+        </div>
+        <p class="dress-card__palette-label">Палитра</p>
+        <div class="palette">
+          <span style="--sw:#6b7a4f" title="оливковый"></span>
+          <span style="--sw:#d8c6a3" title="бежевый"></span>
+          <span style="--sw:#f2ede0" title="молочный"></span>
+          <span style="--sw:#e8dcc0" title="шампань"></span>
+          <span style="--sw:#8a6b4f" title="кофейный"></span>
+          <span style="--sw:#8f9a86" title="серо-зелёный"></span>
+        </div>
+      </article>
 
-      <div class="note-card reveal">
-        <span class="note-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-15 14-15s14 6 14 15" /><line x1="8" y1="8" x2="40" y2="40" /></svg>
-        </span>
-        <p class="note-card__text">Мы очень любим детей, но в этот вечер хотим разделить праздник только со взрослыми.</p>
-      </div>
-
-      <div class="note-card reveal">
-        <span class="note-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><rect x="10" y="18" width="28" height="20" rx="1"/><path d="M10 24h28" /><path d="M24 18v20" /><path d="M17 18c-3-4 0-9 7-9 7 0 10 5 7 9" /></svg>
-        </span>
-        <p class="note-card__text">Лучшим подарком для нас станет вклад в наше совместное будущее.</p>
-      </div>
-
-      <div class="note-card reveal">
-        <span class="note-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path d="M17 6h14l2 12c0 7-4 11-8 12v10h4M24 30c-4-1-8-5-8-12l2-12" /><path d="M20 40h8" /></svg>
-        </span>
-        <p class="note-card__text">Если вы захотите подарить цветы, пожалуйста, замените их бутылкой хорошего вина. Мы обязательно откроем её в особенный вечер и с теплом вспомним вас.</p>
-      </div>
-
+      <article class="dress-card">
+        <h3 class="dress-card__title">Для мужчин</h3>
+        <div class="dress-card__photos">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Мужской костюм в тёмно-зелёном оттенке">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1594938291221-94f18cbb5660?auto=format&fit=crop&w=500&q=80" alt="Костюм в бежевой гамме">
+        </div>
+        <p class="dress-card__palette-label">Палитра</p>
+        <div class="palette">
+          <span style="--sw:#3f4b2c" title="темно-зелёный"></span>
+          <span style="--sw:#c9b48c" title="бежевый"></span>
+          <span style="--sw:#6b4a34" title="коричневый"></span>
+          <span style="--sw:#8a8a82" title="серый"></span>
+          <span style="--sw:#f2ede0" title="кремовый"></span>
+        </div>
+      </article>
     </div>
-  </section>
 
-  <!-- ==================== RSVP ==================== -->
-  <section id="rsvp" class="section rsvp">
-    <p class="section-eyebrow reveal">Ждём вашего ответа</p>
-    <h2 class="section-title reveal">Подтверждение присутствия</h2>
+    <p class="dress-note">Просим поддержать атмосферу нашего праздника и выбрать наряды в предложенной палитре.</p>
+  </div>
+  <div class="torn-edge torn-edge--to-olive" aria-hidden="true"></div>
+</section>
 
-    <form class="rsvp__form reveal" id="rsvp-form" novalidate>
+<!-- ============ ЭКРАН 7 — ПОЖЕЛАНИЯ ============ -->
+<section id="wishes" class="screen panel panel--olive">
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker kicker--light">Немного пожеланий</p>
+    <h2 class="section-title section-title--light">От всего сердца</h2>
 
-      <div class="field">
-        <label for="guest-name">Ваше имя</label>
-        <input type="text" id="guest-name" name="guest-name" autocomplete="name" required placeholder="Имя и фамилия">
-      </div>
+    <div class="wish-grid">
+      <article class="wish-card">
+        <span class="wish-card__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-wine"/></svg></span>
+        <p>Вместо цветов будем рады бутылке хорошего вина для нашей семейной коллекции.</p>
+      </article>
+      <article class="wish-card">
+        <span class="wish-card__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-heart"/></svg></span>
+        <p>Просим оставить малышей дома, чтобы вы могли полностью насладиться праздником.</p>
+      </article>
+      <article class="wish-card">
+        <span class="wish-card__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ic-gift"/></svg></span>
+        <p>Ваше присутствие — лучший подарок для нас.</p>
+      </article>
+    </div>
+  </div>
+  <div class="torn-edge torn-edge--to-cream" aria-hidden="true"></div>
+</section>
+
+<!-- ============ ЭКРАН 8 — RSVP ============ -->
+<section id="rsvp" class="screen panel panel--cream">
+  <div class="panel__inner reveal" data-reveal>
+    <p class="kicker">Будем ждать вашего ответа</p>
+    <h2 class="section-title">Подтверждение присутствия</h2>
+
+    <form class="rsvp-form" id="rsvpForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label class="field">
+        <span>Имя</span>
+        <input type="text" name="name" required placeholder="Ваше имя и фамилия">
+      </label>
 
       <fieldset class="field field--radio">
         <legend>Будете ли присутствовать?</legend>
-        <div class="radio-group">
-          <label class="radio-pill">
-            <input type="radio" name="attendance" value="yes" checked>
-            <span>Да, буду</span>
-          </label>
-          <label class="radio-pill">
-            <input type="radio" name="attendance" value="no">
-            <span>К сожалению, нет</span>
-          </label>
-        </div>
+        <label><input type="radio" name="attending" value="Да, буду" required> Да, с радостью буду</label>
+        <label><input type="radio" name="attending" value="Нет, не смогу"> К сожалению, не смогу</label>
       </fieldset>
 
-      <div class="field">
-        <label for="guest-comment">Комментарий</label>
-        <textarea id="guest-comment" name="guest-comment" rows="3" placeholder="Пожелания к столу, слова для нас..."></textarea>
-      </div>
+      <label class="field">
+        <span>Количество гостей</span>
+        <input type="number" name="guests" min="1" max="5" value="1">
+      </label>
 
-      <button type="submit" class="btn btn--fill">
-        <span>Подтвердить присутствие</span>
-      </button>
+      <label class="field">
+        <span>Комментарий</span>
+        <textarea name="comment" rows="3" placeholder="Пожелания по меню, всё что хотите сообщить"></textarea>
+      </label>
 
-      <p class="rsvp__success" id="rsvp-success" role="status" aria-live="polite">
-        Благодарим за ответ. До встречи 30 августа&nbsp;&mdash; с теплом ждём вас.
-      </p>
+      <button type="submit" class="btn btn--open">Отправить</button>
     </form>
-  </section>
 
-  <!-- ==================== ПОДВАЛ ==================== -->
-  <footer id="footer" class="section footer">
-    <p class="footer__quote reveal">&laquo;С любовью ждём вас в самый счастливый день нашей жизни.&raquo;</p>
-
-    <div class="footer__seal reveal" aria-hidden="true">
-      <div class="footer-seal">
-        <span>С&nbsp;&amp;&nbsp;М</span>
-      </div>
+    <div class="rsvp-success" id="rsvpSuccess" hidden>
+      <span class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#seal-mark"/></svg></span>
+      <p>Спасибо!<br>Мы очень рады, что вы разделите этот день вместе с нами.</p>
     </div>
+  </div>
+  <div class="torn-edge torn-edge--to-olive" aria-hidden="true"></div>
+</section>
 
-    <p class="footer__date">30 &middot; 08 &middot; 2026</p>
-  </footer>
+<!-- ============ ПОСЛЕДНИЙ ЭКРАН ============ -->
+<section id="farewell" class="screen farewell">
+  <div class="farewell__image">
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=80" alt="">
+    <div class="cover__veil"></div>
+  </div>
+  <div class="farewell__content reveal" data-reveal>
+    <p class="kicker kicker--light">До встречи</p>
+    <p class="farewell__date">30 августа 2026</p>
+    <div class="divider divider--light" aria-hidden="true"><span></span><i class="divider__mark"></i><span></span></div>
+    <p class="farewell__names">Мария &amp; Давид</p>
+  </div>
+</section>
 
-</main>
+<!-- ============ SVG-СИМВОЛЫ (иконки/гравюры) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <g id="fern-sprig">
+    <path d="M60 38 C55 30 50 20 60 4" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M60 30 C50 26 40 22 34 10" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M60 30 C70 26 80 22 86 10" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M60 20 C52 17 46 14 42 6" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M60 20 C68 17 74 14 78 6" fill="none" stroke="currentColor" stroke-width="1"/>
+  </g>
+
+  <g id="eucalyptus">
+    <path d="M100 0 C100 100 60 150 100 250 C140 350 60 420 100 500" fill="none" stroke="currentColor" stroke-width="1"/>
+    <ellipse cx="86" cy="60" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(-30 86 60)"/>
+    <ellipse cx="118" cy="110" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(25 118 110)"/>
+    <ellipse cx="80" cy="180" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(-20 80 180)"/>
+    <ellipse cx="122" cy="240" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(20 122 240)"/>
+    <ellipse cx="82" cy="310" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(-25 82 310)"/>
+    <ellipse cx="120" cy="370" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(20 120 370)"/>
+    <ellipse cx="86" cy="440" rx="12" ry="7" fill="currentColor" opacity="0.5" transform="rotate(-15 86 440)"/>
+  </g>
+
+  <g id="seal-mark">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.6"/>
+    <path d="M50 30 C40 30 34 40 34 48 C34 60 44 66 50 74 C56 66 66 60 66 48 C66 40 60 30 50 30 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+  </g>
+
+  <g id="ic-guests">
+    <circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="27" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M4 34 C4 24 10 20 14 20 C18 20 22 23 23 27" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M18 34 C18 24 23 20 27 20 C31 20 37 24 37 34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  </g>
+  <g id="ic-rings">
+    <circle cx="15" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="25" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M20 8 L23 15 L17 15 Z" fill="currentColor"/>
+  </g>
+  <g id="ic-glass">
+    <path d="M12 6 H28 L22 20 V32 M18 20 V32 M14 34 H26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g id="ic-cake">
+    <rect x="8" y="20" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M8 20 C12 16 16 22 20 18 C24 14 28 20 32 20" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="20" y1="12" x2="20" y2="6" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="20" cy="4" r="1.6" fill="currentColor"/>
+  </g>
+  <g id="ic-dance">
+    <circle cx="20" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M20 12 V24 M20 16 L12 12 M20 16 L28 12 M20 24 L13 34 M20 24 L27 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g id="ic-wine">
+    <path d="M13 6 H27 C27 16 24 20 20 20 C16 20 13 16 13 6 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="20" y1="20" x2="20" y2="32" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="13" y1="34" x2="27" y2="34" stroke="currentColor" stroke-width="1.4"/>
+  </g>
+  <g id="ic-heart">
+    <path d="M20 32 C6 22 6 10 15 8 C19 7 20 12 20 12 C20 12 21 7 25 8 C34 10 34 22 20 32 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  </g>
+  <g id="ic-gift">
+    <rect x="8" y="16" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="8" y1="22" x2="32" y2="22" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="20" y1="16" x2="20" y2="34" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M20 16 C16 6 8 8 10 14 C11 17 16 17 20 16 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M20 16 C24 6 32 8 30 14 C29 17 24 17 20 16 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  </g>
+</defs>
+</svg>
 
 <script src="script.js"></script>
 </body>
