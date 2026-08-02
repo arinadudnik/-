@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение на свадьбу &mdash; 30 августа 2026</title>
+
+<!-- Шрифты: Cormorant Garamond для заголовков, EB Garamond для текста. Оба поддерживают кириллицу. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================================================= -->
+<!-- ЭКРАН КОНВЕРТА: первое, что видит гость. Открывается по клику/тапу -->
+<!-- ======================================================= -->
+<div id="envelope-overlay" aria-label="Открытие приглашения">
+
+  <!-- фоновая дымка и частицы пыли рисуются на canvas из script.js -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+
+  <div class="envelope-scene">
+
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть приглашение">
+
+      <!-- письмо, которое выезжает наверх при открытии -->
+      <div class="envelope-letter">
+        <p class="letter-line">Приглашение</p>
+        <p class="letter-line letter-line--small">внутри</p>
+      </div>
+
+      <!-- задняя стенка конверта -->
+      <div class="envelope-back"></div>
+
+      <!-- нижний карман конверта (поверх письма, под клапаном) -->
+      <div class="envelope-pocket"></div>
+
+      <!-- верхний клапан конверта с восковой печатью -->
+      <div class="envelope-flap">
+        <div class="wax-seal" id="wax-seal">
+          <span class="wax-seal__initials">С&nbsp;&amp;&nbsp;М</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="envelope-hint">Коснитесь конверта, чтобы открыть письмо</p>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<!-- ОСНОВНОЙ КОНТЕНТ САЙТА -->
+<!-- ======================================================= -->
+<main id="site-content">
+
+  <!-- фоновый слой с частицами пыли и лучами света на весь сайт -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== ГЛАВНЫЙ ЭКРАН ==================== -->
+  <section id="hero" class="section hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__candles" aria-hidden="true">
+      <div class="candle candle--left"><span class="flame"></span></div>
+      <div class="candle candle--right"><span class="flame"></span></div>
+    </div>
+
+    <div class="hero__frame reveal">
+      <p class="eyebrow">Приглашение на венчание сердец</p>
+      <h1 class="hero__title">Wedding<br>Invitation</h1>
+
+      <div class="hero__divider" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+
+      <p class="hero__date">30 августа 2026</p>
+      <p class="hero__place">Москва</p>
+
+      <p class="hero__quote">&laquo;Мы будем счастливы разделить этот день вместе с вами.&raquo;</p>
+    </div>
+
+    <div class="hero__scroll-cue reveal" aria-hidden="true">
+      <span>Пролистайте письмо</span>
+      <div class="scroll-cue__line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== СЧЁТЧИК ==================== -->
+  <section id="countdown" class="section countdown">
+    <p class="section-eyebrow reveal">Время идёт</p>
+    <h2 class="section-title reveal">До торжества остаётся</h2>
+
+    <div class="countdown__cards reveal" id="countdown-cards">
+      <div class="countdown-card">
+        <span class="countdown-card__number" id="cd-days">00</span>
+        <span class="countdown-card__label">дней</span>
+      </div>
+      <div class="countdown-card">
+        <span class="countdown-card__number" id="cd-hours">00</span>
+        <span class="countdown-card__label">часов</span>
+      </div>
+      <div class="countdown-card">
+        <span class="countdown-card__number" id="cd-minutes">00</span>
+        <span class="countdown-card__label">минут</span>
+      </div>
+      <div class="countdown-card">
+        <span class="countdown-card__number" id="cd-seconds">00</span>
+        <span class="countdown-card__label">секунд</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ЛОКАЦИЯ ==================== -->
+  <section id="location" class="section location">
+    <div class="location__ornament reveal" aria-hidden="true">&#10098;&#10098;&#10098;</div>
+
+    <p class="section-eyebrow reveal">Место торжества</p>
+    <h2 class="section-title reveal">Villa Rotonda</h2>
+
+    <div class="location__card reveal">
+      <p class="location__city">Москва</p>
+      <p class="location__address">улица Лесная, 15</p>
+      <a class="btn btn--outline" id="route-link" href="https://yandex.ru/maps/?text=Москва%2C%20улица%20Лесная%2C%2015" target="_blank" rel="noopener noreferrer">
+        <span>Открыть маршрут</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== ПРОГРАММА ДНЯ ==================== -->
+  <section id="programme" class="section programme">
+    <p class="section-eyebrow reveal">Как пройдёт день</p>
+    <h2 class="section-title reveal">Программа торжества</h2>
+
+    <ol class="timeline">
+      <li class="timeline__item reveal">
+        <span class="timeline__time">15:00</span>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <span class="timeline__label">Сбор гостей</span>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__time">16:00</span>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <span class="timeline__label">Церемония</span>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__time">17:00</span>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <span class="timeline__label">Фуршет</span>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__time">18:00</span>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <span class="timeline__label">Банкет</span>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__time">22:00</span>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <span class="timeline__label">Торт</span>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__time">23:00</span>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <span class="timeline__label">Танцы</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== ДРЕСС-КОД ==================== -->
+  <section id="dresscode" class="section dresscode">
+    <p class="section-eyebrow reveal">Один вечер, одна палитра</p>
+    <h2 class="section-title reveal">Дресс-код</h2>
+    <p class="dresscode__intro reveal">Мы будем благодарны, если в этот вечер вы поддержите тёплую палитру нашего торжества.</p>
+
+    <div class="dresscode__grid reveal">
+      <div class="swatch" style="--swatch-color:#F1E9DA; --swatch-shade:#D8CBB2;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Ivory</span>
+      </div>
+      <div class="swatch" style="--swatch-color:#E4D3B3; --swatch-shade:#C7AF86;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Beige</span>
+      </div>
+      <div class="swatch" style="--swatch-color:#A8927A; --swatch-shade:#8B7560;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Taupe</span>
+      </div>
+      <div class="swatch" style="--swatch-color:#5B3A2A; --swatch-shade:#3E2519;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Chocolate</span>
+      </div>
+      <div class="swatch" style="--swatch-color:#4A3323; --swatch-shade:#2E1E14;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Coffee</span>
+      </div>
+      <div class="swatch" style="--swatch-color:#3B3B3B; --swatch-shade:#232323;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Graphite</span>
+      </div>
+      <div class="swatch swatch--dark" style="--swatch-color:#171512; --swatch-shade:#000000;">
+        <span class="swatch__texture" aria-hidden="true"></span>
+        <span class="swatch__name">Black</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПОЖЕЛАНИЯ ==================== -->
+  <section id="notes" class="section notes">
+    <p class="section-eyebrow reveal">Несколько слов от нас</p>
+    <h2 class="section-title reveal">Пожелания гостям</h2>
+
+    <div class="notes__grid">
+
+      <div class="note-card reveal">
+        <span class="note-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-9 6-15 14-15s14 6 14 15" /><line x1="8" y1="8" x2="40" y2="40" /></svg>
+        </span>
+        <p class="note-card__text">Мы очень любим детей, но в этот вечер хотим разделить праздник только со взрослыми.</p>
+      </div>
+
+      <div class="note-card reveal">
+        <span class="note-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="10" y="18" width="28" height="20" rx="1"/><path d="M10 24h28" /><path d="M24 18v20" /><path d="M17 18c-3-4 0-9 7-9 7 0 10 5 7 9" /></svg>
+        </span>
+        <p class="note-card__text">Лучшим подарком для нас станет вклад в наше совместное будущее.</p>
+      </div>
+
+      <div class="note-card reveal">
+        <span class="note-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M17 6h14l2 12c0 7-4 11-8 12v10h4M24 30c-4-1-8-5-8-12l2-12" /><path d="M20 40h8" /></svg>
+        </span>
+        <p class="note-card__text">Если вы захотите подарить цветы, пожалуйста, замените их бутылкой хорошего вина. Мы обязательно откроем её в особенный вечер и с теплом вспомним вас.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== RSVP ==================== -->
+  <section id="rsvp" class="section rsvp">
+    <p class="section-eyebrow reveal">Ждём вашего ответа</p>
+    <h2 class="section-title reveal">Подтверждение присутствия</h2>
+
+    <form class="rsvp__form reveal" id="rsvp-form" novalidate>
+
+      <div class="field">
+        <label for="guest-name">Ваше имя</label>
+        <input type="text" id="guest-name" name="guest-name" autocomplete="name" required placeholder="Имя и фамилия">
+      </div>
+
+      <fieldset class="field field--radio">
+        <legend>Будете ли присутствовать?</legend>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="attendance" value="yes" checked>
+            <span>Да, буду</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="attendance" value="no">
+            <span>К сожалению, нет</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="guest-comment">Комментарий</label>
+        <textarea id="guest-comment" name="guest-comment" rows="3" placeholder="Пожелания к столу, слова для нас..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn--fill">
+        <span>Подтвердить присутствие</span>
+      </button>
+
+      <p class="rsvp__success" id="rsvp-success" role="status" aria-live="polite">
+        Благодарим за ответ. До встречи 30 августа&nbsp;&mdash; с теплом ждём вас.
+      </p>
+    </form>
+  </section>
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer id="footer" class="section footer">
+    <p class="footer__quote reveal">&laquo;С любовью ждём вас в самый счастливый день нашей жизни.&raquo;</p>
+
+    <div class="footer__seal reveal" aria-hidden="true">
+      <div class="footer-seal">
+        <span>С&nbsp;&amp;&nbsp;М</span>
+      </div>
+    </div>
+
+    <p class="footer__date">30 &middot; 08 &middot; 2026</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
